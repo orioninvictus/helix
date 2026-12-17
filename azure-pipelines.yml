@@ -1,11 +1,14 @@
-trigger: none
+trigger:
+  - main
 
 pool:
-  name: securebydesign
+  vmImage: 'ubuntu-latest'
 
 steps:
-  - checkout: self
-  - task: dast-orchestrator-task@2
-    displayName: 'DAST with Managed Identity'
-    inputs:
-      SystemAccessToken: '$(System.AccessToken)'
+- checkout: self
+
+- script: |
+    echo "Pipeline is running"
+    echo "Build: $(Build.BuildNumber)"
+    echo "Branch: $(Build.SourceBranchName)"
+  displayName: 'Test step'
