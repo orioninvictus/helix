@@ -1,8 +1,12 @@
 trigger:
   - main
+  - master
 
 pool:
   vmImage: 'ubuntu-latest'
+
+variables:
+  Environment.Name: 'Staging'
 
 steps:
 - checkout: self
